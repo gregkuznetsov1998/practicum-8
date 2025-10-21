@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: scaletestapp-monitor
+  labels:
+    app: scaletestapp
+    release: prometheus-operator
+spec:
+  selector:
+    matchLabels:
+      app: scaletestapp  # Убедитесь, что здесь маленькая "a"
+  endpoints:
+  - port: http
+    path: /metrics
+    interval: 30s
