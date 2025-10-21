@@ -1,0 +1,51 @@
+query GetClientFullData($id: String!) {
+  client(id: $id) {
+    id
+    name
+    age
+    documents {
+      id
+      type
+      number
+      issueDate
+    }
+    relatives {
+      id
+      relationType
+      name
+    }
+  }
+}
+
+query GetClientBasic($id: String!) {
+  client(id: $id) {
+    id
+    name
+    age
+  }
+}
+
+query GetClientDocuments($id: String!) {
+  client(id: $id) {
+    id
+    name
+    documents {
+      id
+      type
+      number
+      expiryDate
+    }
+  }
+}
+
+query GetClientRelatives($id: String!) {
+  client(id: $id) {
+    id
+    name
+    relatives {
+      id
+      relationType
+      name
+    }
+  }
+}

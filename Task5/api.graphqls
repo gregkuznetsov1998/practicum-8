@@ -1,0 +1,35 @@
+type Query {
+  # Получить клиента по ID с возможностью выбора полей и связанных данных
+  client(id: String!): Client
+
+  # Отдельные запросы для специфичных данных (опционально, для совместимости)
+  clientDocuments(id: String!): [Document]
+  clientRelatives(id: String!): [Relative]
+}
+
+type Client {
+  id: String!
+  name: String!
+  age: Int!
+
+  # Связанные данные - запрашиваются только при необходимости
+  documents: [Document]
+  relatives: [Relative]
+}
+
+type Document {
+  id: String!
+  type: String!
+  number: String!
+  issueDate: String!
+  expiryDate: String!
+}
+
+type Relative {
+  id: String!
+  relationType: String!
+  name: String!
+  age: Int!
+}
+
+
